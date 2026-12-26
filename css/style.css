@@ -33,3 +33,4 @@ nav a[href="#home"]::before{content:"🏠"}nav a[href="#quran"]::before{content:
 #player[hidden]{display:none}audio{width:100%}
 .big{display:block;width:240px;height:240px;border-radius:50%;margin:24px auto;font-size:64px;background:var(--p);color:#fff;border:12px solid var(--g)}
 .grid a[href="#adhkar/s"]::before{content:"🛌"}.grid a[href="#adhkar/w"]::before{content:"⏰"}
+.page{background:var(--card);border:2px solid var(--a);border-radius:16px;padding:14px;text-align:justify;text-align-last:center}.page b{display:block;text-align:center;background:var(--g);border-radius:10px;margin:8px 0}.sel{background:var(--g)}.pager{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0}
