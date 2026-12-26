@@ -4,7 +4,7 @@ const load=(k,d)=>{try{return JSON.parse(localStorage['zad_'+k])??d}catch{return
 const save=(k,v)=>{try{localStorage['zad_'+k]=JSON.stringify(v)}catch{}};
 const day=new Date().toLocaleDateString('en-CA');
 let st=load('counts',{});if(st.day!==day)st={day,c:{}};
-let fav=load('fav',[]),Q,S,playing;
+let fav=load('fav',[]),Q,SQ,playing;
 const API='https://api.alquran.cloud/v1/quran/';
 const getQ=async ed=>{const r=await fetch(API+ed);if(!r.ok)throw 0;return(await r.json()).data.surahs};
 const quran=async()=>Q||(Q=await getQ('quran-uthmani'));
@@ -37,9 +37,9 @@ else if(v==='tasbih'){const n=load('tasbih',0);app.innerHTML=`<h2>عداد ال�
 else if(v==='search'){app.innerHTML='<h2>البحث الشامل</h2><input id="find" type="search" placeholder="كلمة، اسم سورة، أو 2:255" style="width:100%"><div id="res"></div>'}}
 async function search(term){const n=norm(term.trim()),out=$('#res');if(n.length<2){out.innerHTML='';return}
 let h=ITEMS.filter(i=>norm(textOf(i)+i.src).includes(n)).map(card).join('')+KNOW.filter(k=>norm(k.join(' ')).includes(n)).map(k=>`<a class="card row" href="#know">${k[0]}</a>`).join('');
-if(Q){try{S=S||await getQ('quran-simple-clean')}catch{}
+if(Q){try{SQ=SQ||await getQ('quran-simple-clean')}catch{}
 h+=Q.filter(s=>norm(s.name).includes(n)).map(s=>`<a class="card row" href="#read/surah/${s.number}">${s.name}</a>`).join('');
-h+=all().filter(a=>a.s.number+':'+a.numberInSurah===n||(S&&norm(S[a.s.number-1].ayahs[a.numberInSurah-1].text).includes(n))).slice(0,30).map(ayah).join('')}
+h+=all().filter(a=>a.s.number+':'+a.numberInSurah===n||(SQ&&norm(SQ[a.s.number-1].ayahs[a.numberInSurah-1].text).includes(n))).slice(0,30).map(ayah).join('')}
 if($('#find')?.value===term)out.innerHTML=h||'<p>لا نتائج. جرّب كلمة أخرى.</p>'}
 function play(ref){const[s,a]=ref.split(':');const l=Q[s-1].ayahs;playing={s:+s,i:a?a-1:0,one:!!a};sound()}
 function sound(){audio.src=`https://cdn.islamic.network/quran/audio/128/${$('#reciter').value}/${Q[playing.s-1].ayahs[playing.i].number}.mp3`;audio.playbackRate=+$('#speed').value;$('#player').hidden=false;audio.play().catch(()=>{})}
